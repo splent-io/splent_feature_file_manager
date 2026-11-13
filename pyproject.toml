@@ -39,23 +39,35 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.63.1"
 
 [tool.splent.contract]
-description = "file_manager feature"
+description = "Each person's folder in the browser: list, resumable upload, download as file or zip, preview, folders, rename, move and delete, done as the folder's owner by filesd, a standard-library server; where the folder is comes from whichever feature keeps folders"
+archetype = "light"
 
 [tool.splent.contract.provides]
-routes = ["/file_manager"]
+routes     = ["/files", "/files/api/abort", "/files/api/delete", "/files/api/list", "/files/api/mkdir", "/files/api/move", "/files/api/preview", "/files/api/rename", "/files/api/upload", "/files/download", "/files/download-zip", "/files/view"]
 blueprints = ["file_manager_bp"]
-models = []
-commands = []
+models     = []
+commands   = []
+hooks      = []
+services   = ["FileManagerService"]
+signals    = ["file-manager-folder"]
+translations = ["es"]
+docker     = []
 
 [tool.splent.contract.requires]
 features = []
-env_vars = []
+env_vars = ["FILE_MANAGER_ROOT", "FILE_MANAGER_TOKEN", "FILE_MANAGER_URL"]
+signals  = []
 
 [tool.splent.contract.extensible]
-services = []
-templates = []
-models = []
-hooks = []
-routes = false
+services  = ["FileManagerService"]
+templates = ["file_manager/index.html"]
+models    = []
+hooks     = []
+routes    = true
 
 [tool.splent.config]
+FILE_MANAGER_URL = ""
+FILE_MANAGER_TOKEN = ""
+FILE_MANAGER_ROOT = ""
+FILE_MANAGER_CHUNK_MB = "8"
+FILE_MANAGER_TIMEOUT = "30"

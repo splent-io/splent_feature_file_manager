@@ -1,10 +1,300 @@
-{% extends "base_template.html" %}
+{% extends shell('app') %}
 
-{% block title %}FileManager{% endblock %}
+{% block title %}{{ _('Files') }}{% endblock %}
+
+{% block head_extra %}
+<style nonce="{{ csp_nonce() }}">
+.fm-icon { width: 1.1em; height: 1.1em; flex: none; vertical-align: -.15em; fill: none; stroke: currentColor;
+    stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fm-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.fm-quota { min-width: 14rem; font-variant-numeric: tabular-nums; }
+.fm-quota .meter { height: .4rem; border-radius: 999px; background: var(--s-border-light, #edf0f5); overflow: hidden; margin-top: .3rem; }
+.fm-quota .meter > span { display: block; height: 100%; width: 0; background: var(--s-primary, #0061eb); }
+.fm-quota .meter.is-high > span { background: var(--s-warning, #b25e09); }
+.fm-quota .meter.is-full > span { background: var(--s-danger, #c8323c); }
+.fm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+.fm-bar .grow { flex: 1 1 auto; }
+.fm-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; min-width: 0; font-size: 1.05rem; }
+.fm-crumbs button { border: 0; background: none; padding: .2rem .4rem; border-radius: var(--s-radius-sm, .25rem); color: var(--s-primary, #0061eb); }
+.fm-crumbs button:hover, .fm-crumbs button.is-target { background: var(--s-primary-soft, #e6efff); }
+.fm-crumbs button[aria-current] { color: inherit; font-weight: 600; }
+.fm-crumbs .sep { color: var(--s-text-muted, #8a94a6); }
+.fm-filter { width: 12rem; }
+.fm-selection { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem .75rem; margin-bottom: .75rem;
+    border-radius: var(--s-radius, .375rem); background: var(--s-primary-soft, #e6efff); }
+.fm-selection[hidden] { display: none; }
+.fm-selection .count { font-weight: 600; margin-right: .5rem; }
+.fm-zone { position: relative; border: 1px solid var(--s-border, #dee2e6); border-radius: var(--s-radius, .375rem); background: var(--s-surface, #fff); }
+.fm-zone.is-dropping::after { content: attr(data-drop); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    font-size: 1.15rem; font-weight: 600; color: var(--s-primary, #0061eb); background: rgba(230, 239, 255, .9);
+    border: 2px dashed var(--s-primary, #0061eb); border-radius: inherit; pointer-events: none; }
+.fm-table { margin: 0; user-select: none; }
+.fm-table th { font-weight: 600; white-space: nowrap; }
+.fm-table th button { border: 0; background: none; padding: 0; font-weight: inherit; color: inherit; }
+.fm-table th button[data-dir]::after { content: attr(data-dir); margin-left: .3rem; color: var(--s-text-muted, #8a94a6); }
+.fm-table td, .fm-table th { vertical-align: middle; }
+.fm-table .check { width: 2.5rem; }
+.fm-table .size, .fm-table .date { white-space: nowrap; color: var(--s-text-secondary, #5b6475); font-variant-numeric: tabular-nums; }
+.fm-table .size { text-align: right; width: 7rem; }
+.fm-table .date { width: 11rem; }
+.fm-table tbody tr { cursor: default; }
+.fm-table tbody tr:hover { background: var(--s-surface-hover, #f6f8fb); }
+.fm-table tbody tr.is-selected { background: var(--s-primary-soft, #e6efff); }
+.fm-table tbody tr.is-target { outline: 2px solid var(--s-primary, #0061eb); outline-offset: -2px; }
+.fm-table .name { display: inline-flex; align-items: center; gap: .5rem; max-width: 100%; border: 0; background: none; padding: 0;
+    color: inherit; text-align: left; word-break: break-all; }
+.fm-table .name:hover { color: var(--s-primary, #0061eb); text-decoration: underline; }
+.fm-table .name .fm-icon.dir { color: var(--s-primary, #0061eb); }
+.fm-table .hidden-entry .name { opacity: .65; }
+.fm-empty { padding: 3rem 1rem; text-align: center; color: var(--s-text-muted, #8a94a6); }
+.fm-uploads { margin-bottom: .75rem; border: 1px solid var(--s-border, #dee2e6); border-radius: var(--s-radius, .375rem); background: var(--s-surface, #fff); }
+.fm-uploads[hidden] { display: none; }
+.fm-uploads header { display: flex; align-items: center; gap: .75rem; padding: .5rem .75rem; border-bottom: 1px solid var(--s-border-light, #edf0f5); }
+.fm-uploads header .title { font-weight: 600; flex: 1 1 auto; }
+.fm-uploads ol { list-style: none; margin: 0; padding: 0; max-height: 15rem; overflow-y: auto; }
+.fm-uploads li { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: .25rem .75rem; padding: .4rem .75rem;
+    border-bottom: 1px solid var(--s-border-light, #edf0f5); font-size: .925rem; }
+.fm-uploads li:last-child { border-bottom: 0; }
+.fm-uploads .what { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fm-uploads .state { color: var(--s-text-secondary, #5b6475); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.fm-uploads .state.is-failed { color: var(--s-danger, #c8323c); }
+.fm-uploads .state.is-done { color: var(--s-success, #1e7e34); }
+.fm-uploads .bar { grid-column: 1 / -1; height: .25rem; border-radius: 999px; background: var(--s-border-light, #edf0f5); overflow: hidden; }
+.fm-uploads .bar > span { display: block; height: 100%; width: 0; background: var(--s-primary, #0061eb); }
+.fm-uploads .stay { padding: .4rem .75rem; font-size: .85rem; color: var(--s-text-muted, #8a94a6); border-top: 1px solid var(--s-border-light, #edf0f5); }
+.fm-dialog { border: 0; border-radius: .5rem; padding: 0; width: min(32rem, calc(100vw - 2rem)); color: inherit;
+    background: var(--s-surface, #fff); box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .25); }
+.fm-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.fm-dialog form { padding: 1.5rem; }
+.fm-dialog .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1.25rem; }
+.fm-dialog.wide { width: min(60rem, calc(100vw - 2rem)); }
+.fm-dialog .names { max-height: 8rem; overflow-y: auto; padding-left: 1.2rem; margin-bottom: 0; word-break: break-all; }
+.fm-dialog .error { color: var(--s-danger, #c8323c); margin: .5rem 0 0; }
+.fm-dialog .error:empty { display: none; }
+.fm-folders { list-style: none; margin: .75rem 0 0; padding: 0; max-height: 18rem; overflow-y: auto;
+    border: 1px solid var(--s-border, #dee2e6); border-radius: var(--s-radius-sm, .25rem); }
+.fm-folders li + li { border-top: 1px solid var(--s-border-light, #edf0f5); }
+.fm-folders button { display: flex; align-items: center; gap: .5rem; width: 100%; border: 0; background: none; padding: .45rem .75rem;
+    text-align: left; color: inherit; word-break: break-all; }
+.fm-folders button:hover { background: var(--s-surface-hover, #f6f8fb); }
+.fm-folders .none { padding: .75rem; color: var(--s-text-muted, #8a94a6); }
+.fm-preview-body { max-height: 70vh; overflow: auto; text-align: center; }
+.fm-preview-body pre { text-align: left; margin: 0; padding: 1rem; white-space: pre-wrap; word-break: break-word;
+    background: var(--s-bg, #f5f7fa); border-radius: var(--s-radius-sm, .25rem); font-size: .875rem; }
+.fm-preview-body img, .fm-preview-body video { max-width: 100%; max-height: 68vh; }
+.fm-preview-body audio { width: 100%; }
+.fm-preview-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.fm-preview-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; word-break: break-all; }
+</style>
+{% endblock %}
 
 {% block content %}
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+  <symbol id="fm-i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="fm-i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
+  <symbol id="fm-i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+  <symbol id="fm-i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="fm-i-download" viewBox="0 0 24 24"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="fm-i-new" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v6M9 13h6"/></symbol>
+  <symbol id="fm-i-move" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 13h6m-2-2 2 2-2 2"/></symbol>
+  <symbol id="fm-i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+  <symbol id="fm-i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+  <symbol id="fm-i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+</svg>
 
+<div class="fm-head">
+  <h1 class="h2 mb-0"><b>{{ _('My files') }}</b></h1>
+  {% if place.ready %}
+  <div class="fm-quota" id="fm-quota" hidden>
+    <div class="d-flex justify-content-between small"><span id="fm-quota-used"></span><span class="text-muted" id="fm-quota-of"></span></div>
+    <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="{{ _('Space used') }}"><span></span></div>
+  </div>
+  {% endif %}
+</div>
+
+{% if not place.ready %}
+<div class="alert alert-info" id="fm-waiting">{{ place.waiting or _('Your folder is not ready yet.') }}</div>
+{% else %}
+<div id="fm">
+  <div class="fm-bar">
+    <nav class="fm-crumbs grow" id="fm-crumbs" aria-label="{{ _('Folder') }}"></nav>
+    <input type="search" class="form-control form-control-sm fm-filter" id="fm-filter" placeholder="{{ _('Filter') }}" aria-label="{{ _('Filter') }}">
+    <div class="form-check form-switch mb-0">
+      <input class="form-check-input" type="checkbox" role="switch" id="fm-hidden">
+      <label class="form-check-label small" for="fm-hidden">{{ _('Hidden') }}</label>
+    </div>
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="fm-mkdir">
+      <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-new"/></svg> {{ _('New folder') }}</button>
+    <div class="btn-group">
+      <button type="button" class="btn btn-sm btn-primary" id="fm-upload-files">
+        <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-upload"/></svg> {{ _('Upload') }}</button>
+      <button type="button" class="btn btn-sm btn-primary" id="fm-upload-folder" title="{{ _('Upload a folder') }}">{{ _('Folder') }}</button>
+    </div>
+    <input type="file" id="fm-files" multiple hidden>
+    <input type="file" id="fm-folder" webkitdirectory multiple hidden>
+  </div>
+
+  <div class="fm-selection" id="fm-selection" hidden>
+    <span class="count" id="fm-count" aria-live="polite"></span>
+    <button type="button" class="btn btn-sm btn-primary" id="fm-download">
+      <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-download"/></svg> {{ _('Download') }}</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="fm-move">
+      <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-move"/></svg> {{ _('Move') }}</button>
+    <button type="button" class="btn btn-sm btn-outline-secondary" id="fm-rename">
+      <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-edit"/></svg> {{ _('Rename') }}</button>
+    <button type="button" class="btn btn-sm btn-outline-danger" id="fm-delete">
+      <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-trash"/></svg> {{ _('Delete') }}</button>
+    <button type="button" class="btn btn-sm btn-link ms-auto" id="fm-clear">{{ _('Clear selection') }}</button>
+  </div>
+
+  <section class="fm-uploads" id="fm-uploads" hidden aria-label="{{ _('Uploads') }}">
+    <header>
+      <span class="title" id="fm-uploads-title" aria-live="polite"></span>
+      <button type="button" class="btn btn-sm btn-link" id="fm-uploads-clear">{{ _('Clear finished') }}</button>
+    </header>
+    <ol id="fm-uploads-list"></ol>
+    <div class="stay" id="fm-uploads-stay">{{ _('Leaving this page stops the uploads.') }}</div>
+  </section>
+
+  <div class="fm-zone" id="fm-zone" data-drop="{{ _('Drop to upload here') }}">
+    <table class="table fm-table">
+      <thead>
+        <tr>
+          <th class="check"><input class="form-check-input" type="checkbox" id="fm-all" aria-label="{{ _('Select all') }}"></th>
+          <th><button type="button" data-sort="name">{{ _('Name') }}</button></th>
+          <th class="size"><button type="button" data-sort="size">{{ _('Size') }}</button></th>
+          <th class="date"><button type="button" data-sort="mtime">{{ _('Modified') }}</button></th>
+        </tr>
+      </thead>
+      <tbody id="fm-rows"></tbody>
+    </table>
+    <div class="fm-empty" id="fm-empty" hidden></div>
+  </div>
+
+  <form method="POST" action="{{ url_for('file_manager.download_zip') }}" id="fm-zip" hidden>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  </form>
+</div>
+
+<dialog class="fm-dialog" id="fm-name-dialog" aria-labelledby="fm-name-title">
+  <form method="dialog">
+    <h2 class="h4 mb-3" id="fm-name-title"></h2>
+    <input type="text" class="form-control" id="fm-name-input" required maxlength="255" autocomplete="off" spellcheck="false" aria-labelledby="fm-name-title">
+    <p class="error" id="fm-name-error"></p>
+    <div class="actions">
+      <button type="submit" class="btn btn-outline-secondary" value="cancel" formnovalidate>{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary" value="ok" id="fm-name-ok"></button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="fm-dialog" id="fm-delete-dialog" aria-labelledby="fm-delete-title">
+  <form method="dialog">
+    <h2 class="h4 mb-3" id="fm-delete-title"></h2>
+    <ul class="names" id="fm-delete-names"></ul>
+    <p class="mt-3 mb-0 text-danger">{{ _('There is no bin and no backup: this cannot be undone.') }}</p>
+    <div class="actions">
+      <button type="submit" class="btn btn-outline-secondary" value="cancel">{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-danger" value="ok">{{ _('Delete') }}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="fm-dialog" id="fm-move-dialog" aria-labelledby="fm-move-title">
+  <form method="dialog">
+    <h2 class="h4 mb-3" id="fm-move-title"></h2>
+    <nav class="fm-crumbs" id="fm-move-crumbs" aria-label="{{ _('Folder') }}"></nav>
+    <ul class="fm-folders" id="fm-move-folders"></ul>
+    <div class="actions">
+      <button type="submit" class="btn btn-outline-secondary" value="cancel">{{ _('Cancel') }}</button>
+      <button type="submit" class="btn btn-primary" value="ok" id="fm-move-ok">{{ _('Move here') }}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="fm-dialog" id="fm-conflict-dialog" aria-labelledby="fm-conflict-title">
+  <form method="dialog">
+    <h2 class="h4 mb-3" id="fm-conflict-title">{{ _('Already there') }}</h2>
+    <p id="fm-conflict-text"></p>
+    <div class="form-check">
+      <input class="form-check-input" type="checkbox" id="fm-conflict-all">
+      <label class="form-check-label" for="fm-conflict-all">{{ _('Do the same with the rest') }}</label>
+    </div>
+    <div class="actions">
+      <button type="submit" class="btn btn-outline-secondary" value="skip">{{ _('Skip') }}</button>
+      <button type="submit" class="btn btn-danger" value="replace">{{ _('Replace') }}</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="fm-dialog wide" id="fm-preview-dialog" aria-labelledby="fm-preview-title">
+  <form method="dialog">
+    <div class="fm-preview-head">
+      <h2 class="h4" id="fm-preview-title"></h2>
+      <a class="btn btn-sm btn-primary" id="fm-preview-download" href="#">
+        <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-download"/></svg> {{ _('Download') }}</a>
+      <button type="submit" class="btn btn-sm btn-outline-secondary" value="cancel" aria-label="{{ _('Close') }}">
+        <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-x"/></svg></button>
+    </div>
+    <div class="fm-preview-body" id="fm-preview-body"></div>
+    <p class="small text-muted mt-2 mb-0" id="fm-preview-cut" hidden>{{ _('Only the start is shown.') }}</p>
+  </form>
+</dialog>
+
+<script type="application/json" id="fm-config">{{ {
+  'chunk': chunk,
+  'urls': {
+    'list': url_for('file_manager.api_list'),
+    'preview': url_for('file_manager.api_preview'),
+    'download': url_for('file_manager.download'),
+    'view': url_for('file_manager.view'),
+    'mkdir': url_for('file_manager.api_mkdir'),
+    'rename': url_for('file_manager.api_rename'),
+    'move': url_for('file_manager.api_move'),
+    'delete': url_for('file_manager.api_delete'),
+    'abort': url_for('file_manager.api_abort'),
+    'upload': url_for('file_manager.api_upload'),
+  },
+  'text': {
+    'home': _('My files'),
+    'empty': _('Nothing here yet. Drop files to upload them.'),
+    'no_match': _('Nothing matches.'),
+    'one_selected': _('1 selected'),
+    'many_selected': _('{n} selected'),
+    'select': _('Select {name}'),
+    'new_folder': _('New folder'),
+    'create': _('Create'),
+    'rename': _('Rename'),
+    'save': _('Rename'),
+    'delete_one': _('Delete {name}?'),
+    'delete_many': _('Delete {n} items?'),
+    'move_one': _('Move {name} to'),
+    'move_many': _('Move {n} items to'),
+    'no_folders': _('No folders here.'),
+    'conflict': _('{name} is already in this folder. Replace it?'),
+    'quota_used': _('{used} GB used'),
+    'quota_of': _('of {quota} GB'),
+    'uploading': _('Uploading {done} of {total}'),
+    'uploaded': _('{done} of {total} uploaded'),
+    'waiting': _('Waiting'),
+    'done': _('Done'),
+    'skipped': _('Skipped'),
+    'cancelled': _('Cancelled'),
+    'failed': _('Failed'),
+    'retrying': _('Connection lost, retrying…'),
+    'cancel': _('Cancel'),
+    'too_big': _('That is too much at once.'),
+    'moved': _('Moved.'),
+    'deleted': _('Deleted.'),
+    'not_there': _('That folder is not there any more.'),
+    'cannot_show': _('This file cannot be shown here. Download it.'),
+  },
+} | tojson }}</script>
+{% endif %}
 {% endblock %}
 
 {% block scripts %}
+{% if place.ready %}
+<script nonce="{{ csp_nonce() }}" src="{{ url_for('file_manager.assets', subfolder='js', filename='file_manager.js') }}"></script>
+{% endif %}
 {% endblock %}
