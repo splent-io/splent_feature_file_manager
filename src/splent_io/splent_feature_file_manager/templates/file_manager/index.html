@@ -295,6 +295,6 @@
 
 {% block scripts %}
 {% if place.ready %}
-<script nonce="{{ csp_nonce() }}" src="{{ url_for('file_manager.assets', subfolder='js', filename='file_manager.js') }}"></script>
+<script defer nonce="{{ csp_nonce() }}" src="{{ url_for('file_manager.assets', subfolder='js', filename='file_manager.js') }}"></script>
 {% endif %}
 {% endblock %}
