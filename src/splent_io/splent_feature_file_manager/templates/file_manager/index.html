@@ -12,15 +12,22 @@
 .fm-quota .meter > span { display: block; height: 100%; width: 0; background: var(--s-primary, #0061eb); }
 .fm-quota .meter.is-high > span { background: var(--s-warning, #b25e09); }
 .fm-quota .meter.is-full > span { background: var(--s-danger, #c8323c); }
-.fm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-bottom: .75rem; }
+/* The bar: where you are, then how to look (filter, hidden) and what to do
+   (new folder, upload), each a group of controls 8px apart and the groups
+   further apart, all of one height (the skin's --s-control-h). */
+.fm-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-bottom: 1rem; }
 .fm-bar .grow { flex: 1 1 auto; }
+.fm-bar .group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-control-gap, .5rem); }
+.fm-bar .form-switch { display: flex; align-items: center; gap: .4rem; min-height: var(--s-control-h, 2.5rem); padding-left: 2.5em; }
+.fm-bar .form-switch .form-check-label { font-size: .875rem; }
 .fm-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem; min-width: 0; font-size: 1.05rem; }
 .fm-crumbs button { border: 0; background: none; padding: .2rem .4rem; border-radius: var(--s-radius-sm, .25rem); color: var(--s-primary, #0061eb); }
 .fm-crumbs button:hover, .fm-crumbs button.is-target { background: var(--s-primary-soft, #e6efff); }
 .fm-crumbs button[aria-current] { color: inherit; font-weight: 600; }
 .fm-crumbs .sep { color: var(--s-text-muted, #8a94a6); }
-.fm-filter { width: 12rem; }
-.fm-selection { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem .75rem; margin-bottom: .75rem;
+.fm-filter { width: 13rem; max-width: 100%; }
+@media (max-width: 575.98px) { .fm-bar .group, .fm-filter { flex: 1 1 100%; width: auto; } .fm-bar .group .btn { flex: 1 1 auto; } }
+.fm-selection { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-control-gap, .5rem); padding: .5rem .75rem; margin-bottom: 1rem;
     border-radius: var(--s-radius, .375rem); background: var(--s-primary-soft, #e6efff); }
 /* Empty but still taking its room: the table does not jump under the pointer
    when the first row gets selected (a class: Bootstrap's [hidden] is display:none !important). */
@@ -68,7 +75,7 @@
     background: var(--s-surface, #fff); box-shadow: 0 .5rem 2rem rgba(0, 0, 0, .25); }
 .fm-dialog::backdrop { background: rgba(0, 0, 0, .45); }
 .fm-dialog form { padding: 1.5rem; }
-.fm-dialog .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem; margin-top: 1.25rem; }
+.fm-dialog .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--s-control-gap, .5rem); margin-top: 1.5rem; }
 .fm-dialog.wide { width: min(60rem, calc(100vw - 2rem)); }
 .fm-dialog .names { max-height: 8rem; overflow-y: auto; padding-left: 1.2rem; margin-bottom: 0; word-break: break-all; }
 .fm-dialog .error { color: var(--s-danger, #c8323c); margin: .5rem 0 0; }
@@ -85,7 +92,8 @@
     background: var(--s-bg, #f5f7fa); border-radius: var(--s-radius-sm, .25rem); font-size: .875rem; }
 .fm-preview-body img, .fm-preview-body video { max-width: 100%; max-height: 68vh; }
 .fm-preview-body audio { width: 100%; }
-.fm-preview-head { display: flex; align-items: center; gap: .75rem; margin-bottom: 1rem; }
+.fm-preview-head { display: flex; align-items: center; gap: var(--s-control-gap, .5rem); margin-bottom: 1rem; }
+.fm-preview-head h2 + .btn { margin-left: .25rem; }
 .fm-preview-head h2 { flex: 1 1 auto; min-width: 0; margin: 0; word-break: break-all; }
 </style>
 {% endblock %}
@@ -120,17 +128,20 @@
 <div id="fm">
   <div class="fm-bar">
     <nav class="fm-crumbs grow" id="fm-crumbs" aria-label="{{ _('Folder') }}"></nav>
-    <input type="search" class="form-control form-control-sm fm-filter" id="fm-filter" placeholder="{{ _('Filter') }}" aria-label="{{ _('Filter') }}">
-    <div class="form-check form-switch mb-0">
-      <input class="form-check-input" type="checkbox" role="switch" id="fm-hidden">
-      <label class="form-check-label small" for="fm-hidden">{{ _('Hidden') }}</label>
+    <div class="group">
+      <input type="search" class="form-control fm-filter" id="fm-filter" placeholder="{{ _('Filter by name') }}" aria-label="{{ _('Filter by name') }}">
+      <div class="form-check form-switch mb-0">
+        <input class="form-check-input" type="checkbox" role="switch" id="fm-hidden">
+        <label class="form-check-label" for="fm-hidden">{{ _('Hidden') }}</label>
+      </div>
     </div>
-    <button type="button" class="btn btn-sm btn-outline-secondary" id="fm-mkdir">
-      <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-new"/></svg> {{ _('New folder') }}</button>
-    <div class="btn-group">
-      <button type="button" class="btn btn-sm btn-primary" id="fm-upload-files">
-        <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-upload"/></svg> {{ _('Upload') }}</button>
-      <button type="button" class="btn btn-sm btn-primary" id="fm-upload-folder" title="{{ _('Upload a folder') }}">{{ _('Folder') }}</button>
+    <div class="group">
+      <button type="button" class="btn btn-outline-secondary" id="fm-mkdir">
+        <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-new"/></svg> {{ _('New folder') }}</button>
+      <button type="button" class="btn btn-outline-primary" id="fm-upload-folder">
+        <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-upload"/></svg> {{ _('Upload a folder') }}</button>
+      <button type="button" class="btn btn-primary" id="fm-upload-files">
+        <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-upload"/></svg> {{ _('Upload files') }}</button>
     </div>
     <input type="file" id="fm-files" multiple hidden>
     <input type="file" id="fm-folder" webkitdirectory multiple hidden>
@@ -138,21 +149,21 @@
 
   <div class="fm-selection is-empty" id="fm-selection">
     <span class="count" id="fm-count" aria-live="polite"></span>
-    <button type="button" class="btn btn-sm btn-primary" id="fm-download">
+    <button type="button" class="btn btn-primary" id="fm-download">
       <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-download"/></svg> {{ _('Download') }}</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" id="fm-move">
+    <button type="button" class="btn btn-outline-secondary" id="fm-move">
       <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-move"/></svg> {{ _('Move') }}</button>
-    <button type="button" class="btn btn-sm btn-outline-secondary" id="fm-rename">
+    <button type="button" class="btn btn-outline-secondary" id="fm-rename">
       <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-edit"/></svg> {{ _('Rename') }}</button>
-    <button type="button" class="btn btn-sm btn-outline-danger" id="fm-delete">
+    <button type="button" class="btn btn-outline-danger" id="fm-delete">
       <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-trash"/></svg> {{ _('Delete') }}</button>
-    <button type="button" class="btn btn-sm btn-link ms-auto" id="fm-clear">{{ _('Clear selection') }}</button>
+    <button type="button" class="btn btn-link ms-auto" id="fm-clear">{{ _('Clear selection') }}</button>
   </div>
 
   <section class="fm-uploads" id="fm-uploads" hidden aria-label="{{ _('Uploads') }}">
     <header>
       <span class="title" id="fm-uploads-title" aria-live="polite"></span>
-      <button type="button" class="btn btn-sm btn-link" id="fm-uploads-clear">{{ _('Clear finished') }}</button>
+      <button type="button" class="btn btn-link" id="fm-uploads-clear">{{ _('Clear finished') }}</button>
     </header>
     <ol id="fm-uploads-list"></ol>
     <div class="stay" id="fm-uploads-stay">{{ _('Leaving this page stops the uploads.') }}</div>
@@ -233,9 +244,9 @@
   <form method="dialog">
     <div class="fm-preview-head">
       <h2 class="h4" id="fm-preview-title"></h2>
-      <a class="btn btn-sm btn-primary" id="fm-preview-download" href="#">
+      <a class="btn btn-primary" id="fm-preview-download" href="#">
         <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-download"/></svg> {{ _('Download') }}</a>
-      <button type="submit" class="btn btn-sm btn-outline-secondary" value="cancel" aria-label="{{ _('Close') }}">
+      <button type="submit" class="btn btn-outline-secondary" value="cancel" aria-label="{{ _('Close') }}">
         <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-x"/></svg></button>
     </div>
     <div class="fm-preview-body" id="fm-preview-body"></div>

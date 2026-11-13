@@ -7,15 +7,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-13 18:08+0000\n"
+"POT-Creation-Date: 2026-11-13 23:26+0000\n"
 "PO-Revision-Date: 2026-11-13 18:08+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: es <LL@li.org>\n"
 "Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Generated-By: Babel 2.18.0\n"
 
 #: src/splent_io/splent_feature_file_manager/__init__.py:23
@@ -61,12 +61,12 @@ msgid "A folder cannot go inside itself."
 msgstr "Una carpeta no puede ir dentro de sí misma."
 
 #: src/splent_io/splent_feature_file_manager/services.py:31
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:290
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:303
 msgid "This file cannot be shown here. Download it."
 msgstr "Este archivo no se puede mostrar aquí. Descárgalo."
 
 #: src/splent_io/splent_feature_file_manager/services.py:32
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:116
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:126
 msgid "Your folder is not ready yet."
 msgstr "Tu carpeta aún no está lista."
 
@@ -86,7 +86,7 @@ msgid "The upload was cut off."
 msgstr "La subida se ha cortado."
 
 #: src/splent_io/splent_feature_file_manager/services.py:38
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:286
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:299
 msgid "That is too much at once."
 msgstr "Es demasiado de una vez."
 
@@ -94,244 +94,250 @@ msgstr "Es demasiado de una vez."
 msgid "Something went wrong."
 msgstr "Algo ha fallado."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:106
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:259
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:116
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:272
 msgid "My files"
 msgstr "Mis archivos"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:110
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:120
 msgid "Space used"
 msgstr "Espacio usado"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:120
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:131
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:206
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:130
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:219
 msgid "Folder"
 msgstr "Carpeta"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:121
-msgid "Filter"
-msgstr "Filtrar"
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:132
+msgid "Filter by name"
+msgstr "Filtrar por nombre"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:124
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:135
 msgid "Hidden"
 msgstr "Ocultos"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:127
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:265
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:140
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:278
 msgid "New folder"
 msgstr "Nueva carpeta"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:130
-msgid "Upload"
-msgstr "Subir"
-
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:131
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:142
 msgid "Upload a folder"
-msgstr "Subir una carpeta"
+msgstr "Subir carpeta"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:140
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:235
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:144
+msgid "Upload files"
+msgstr "Subir archivos"
+
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:153
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:248
 msgid "Download"
 msgstr "Descargar"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:142
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:155
 msgid "Move"
 msgstr "Mover"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:144
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:267
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:268
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:157
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:280
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:281
 msgid "Rename"
 msgstr "Renombrar"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:146
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:198
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:159
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:211
 msgid "Delete"
 msgstr "Borrar"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:147
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:160
 msgid "Clear selection"
 msgstr "Quitar la selección"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:150
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:163
 msgid "Uploads"
 msgstr "Subidas"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:153
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:166
 msgid "Clear finished"
 msgstr "Quitar las terminadas"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:156
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:169
 msgid "Leaving this page stops the uploads."
 msgstr "Si sales de esta página, se paran las subidas."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:159
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:172
 msgid "Drop to upload here"
 msgstr "Suelta para subir aquí"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:163
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:176
 msgid "Select all"
 msgstr "Seleccionar todo"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:164
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:177
 msgid "Name"
 msgstr "Nombre"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:165
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:178
 msgid "Size"
 msgstr "Tamaño"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:166
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:179
 msgid "Modified"
 msgstr "Modificado"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:185
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:197
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:209
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:285
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:198
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:210
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:222
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:298
 msgid "Cancel"
 msgstr "Cancelar"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:195
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:208
 msgid "There is no bin and no backup: this cannot be undone."
 msgstr "No hay papelera ni copia de seguridad: no se puede deshacer."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:210
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:223
 msgid "Move here"
 msgstr "Mover aquí"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:217
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:230
 msgid "Already there"
 msgstr "Ya está ahí"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:221
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:234
 msgid "Do the same with the rest"
 msgstr "Hacer lo mismo con el resto"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:224
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:237
 msgid "Skip"
 msgstr "Saltar"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:225
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:238
 msgid "Replace"
 msgstr "Reemplazar"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:236
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:249
 msgid "Close"
 msgstr "Cerrar"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:240
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:253
 msgid "Only the start is shown."
 msgstr "Solo se muestra el principio."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:260
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:273
 msgid "Nothing here yet. Drop files to upload them."
 msgstr "Aún no hay nada. Suelta archivos aquí para subirlos."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:261
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:274
 msgid "Nothing matches."
 msgstr "Nada coincide."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:262
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:275
 msgid "1 selected"
 msgstr "1 seleccionado"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:263
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:276
 #, python-brace-format
 msgid "{n} selected"
 msgstr "{n} seleccionados"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:264
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:277
 #, python-brace-format
 msgid "Select {name}"
 msgstr "Seleccionar {name}"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:266
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:279
 msgid "Create"
 msgstr "Crear"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:269
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:282
 #, python-brace-format
 msgid "Delete {name}?"
 msgstr "¿Borrar {name}?"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:270
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:283
 #, python-brace-format
 msgid "Delete {n} items?"
 msgstr "¿Borrar {n} elementos?"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:271
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:284
 #, python-brace-format
 msgid "Move {name} to"
 msgstr "Mover {name} a"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:272
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:285
 #, python-brace-format
 msgid "Move {n} items to"
 msgstr "Mover {n} elementos a"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:273
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:286
 msgid "No folders here."
 msgstr "Aquí no hay carpetas."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:274
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:287
 #, python-brace-format
 msgid "{name} is already in this folder. Replace it?"
 msgstr "{name} ya está en esta carpeta. ¿Reemplazarlo?"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:275
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:288
 #, python-brace-format
 msgid "{used} GB used"
 msgstr "{used} GB usados"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:276
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:289
 #, python-brace-format
 msgid "of {quota} GB"
 msgstr "de {quota} GB"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:277
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:290
 #, python-brace-format
 msgid "Uploading {done} of {total}"
 msgstr "Subiendo {done} de {total}"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:278
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:291
 #, python-brace-format
 msgid "{done} of {total} uploaded"
 msgstr "{done} de {total} subidos"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:279
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:292
 msgid "Waiting"
 msgstr "En espera"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:280
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:293
 msgid "Done"
 msgstr "Hecho"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:281
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:294
 msgid "Skipped"
 msgstr "Saltado"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:282
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:295
 msgid "Cancelled"
 msgstr "Cancelado"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:283
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:296
 msgid "Failed"
 msgstr "Ha fallado"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:284
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:297
 msgid "Connection lost, retrying…"
 msgstr "Conexión perdida, reintentando…"
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:287
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:300
 msgid "Moved."
 msgstr "Movido."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:288
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:301
 msgid "Deleted."
 msgstr "Borrado."
 
-#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:289
+#: src/splent_io/splent_feature_file_manager/templates/file_manager/index.html:302
 msgid "That folder is not there any more."
 msgstr "Esa carpeta ya no está."
+
+#~ msgid "Filter"
+#~ msgstr "Filtrar"
+
+#~ msgid "Upload"
+#~ msgstr "Subir"
+

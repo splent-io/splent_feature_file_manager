@@ -836,7 +836,7 @@
         const what = el('span', 'what', item.label);
         what.title = item.label;
         const status = el('span', 'state', T.waiting);
-        const cancel = el('button', 'btn btn-sm btn-link p-0');
+        const cancel = el('button', 'btn btn-link');
         cancel.type = 'button';
         cancel.setAttribute('aria-label', T.cancel + ' ' + item.label);
         cancel.append(icon('x'));
