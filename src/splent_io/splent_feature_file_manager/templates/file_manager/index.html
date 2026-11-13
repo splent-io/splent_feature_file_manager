@@ -22,7 +22,9 @@
 .fm-filter { width: 12rem; }
 .fm-selection { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem .75rem; margin-bottom: .75rem;
     border-radius: var(--s-radius, .375rem); background: var(--s-primary-soft, #e6efff); }
-.fm-selection[hidden] { display: none; }
+/* Empty but still taking its room: the table does not jump under the pointer
+   when the first row gets selected. */
+.fm-selection[hidden] { display: flex; visibility: hidden; }
 .fm-selection .count { font-weight: 600; margin-right: .5rem; }
 .fm-zone { position: relative; border: 1px solid var(--s-border, #dee2e6); border-radius: var(--s-radius, .375rem); background: var(--s-surface, #fff); }
 .fm-zone.is-dropping::after { content: attr(data-drop); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -182,7 +184,7 @@
     <input type="text" class="form-control" id="fm-name-input" required maxlength="255" autocomplete="off" spellcheck="false" aria-labelledby="fm-name-title">
     <p class="error" id="fm-name-error"></p>
     <div class="actions">
-      <button type="submit" class="btn btn-outline-secondary" value="cancel" formnovalidate>{{ _('Cancel') }}</button>
+      <button type="button" class="btn btn-outline-secondary" data-close>{{ _('Cancel') }}</button>
       <button type="submit" class="btn btn-primary" value="ok" id="fm-name-ok"></button>
     </div>
   </form>

@@ -133,6 +133,13 @@
         });
     }
 
+    // A Cancel that is type="button" leaves the dialog's default button (the
+    // one Enter presses) to the action: a submit Cancel first in the form
+    // would take Enter and close the dialog without doing anything.
+    document.querySelectorAll('.fm-dialog [data-close]').forEach((button) => {
+        button.addEventListener('click', () => button.closest('dialog').close('cancel'));
+    });
+
     function anyDialogOpen() {
         return !!document.querySelector('dialog[open]');
     }
