@@ -314,7 +314,7 @@
         all.checked = shown > 0 && shown === state.visible.length;
         all.indeterminate = shown > 0 && shown < state.visible.length;
         all.disabled = state.visible.length === 0;
-        $('fm-selection').hidden = count === 0;
+        $('fm-selection').classList.toggle('is-empty', count === 0);
         $('fm-count').textContent = count === 1 ? T.one_selected : say(T.many_selected, { n: count });
         $('fm-rename').disabled = count !== 1;
     }

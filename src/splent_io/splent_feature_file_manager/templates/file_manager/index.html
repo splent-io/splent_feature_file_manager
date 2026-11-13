@@ -23,8 +23,8 @@
 .fm-selection { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem .75rem; margin-bottom: .75rem;
     border-radius: var(--s-radius, .375rem); background: var(--s-primary-soft, #e6efff); }
 /* Empty but still taking its room: the table does not jump under the pointer
-   when the first row gets selected. */
-.fm-selection[hidden] { display: flex; visibility: hidden; }
+   when the first row gets selected (a class: Bootstrap's [hidden] is display:none !important). */
+.fm-selection.is-empty { visibility: hidden; }
 .fm-selection .count { font-weight: 600; margin-right: .5rem; }
 .fm-zone { position: relative; border: 1px solid var(--s-border, #dee2e6); border-radius: var(--s-radius, .375rem); background: var(--s-surface, #fff); }
 .fm-zone.is-dropping::after { content: attr(data-drop); position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -136,7 +136,7 @@
     <input type="file" id="fm-folder" webkitdirectory multiple hidden>
   </div>
 
-  <div class="fm-selection" id="fm-selection" hidden>
+  <div class="fm-selection is-empty" id="fm-selection">
     <span class="count" id="fm-count" aria-live="polite"></span>
     <button type="button" class="btn btn-sm btn-primary" id="fm-download">
       <svg class="fm-icon" aria-hidden="true"><use href="#fm-i-download"/></svg> {{ _('Download') }}</button>
