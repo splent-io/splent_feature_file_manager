@@ -187,7 +187,7 @@
             }
         }
         quota(data.quota_gb, data.used_gb);
-        crumbs($('fm-crumbs'), state.path, (p) => load(p, 'push'), true);
+        crumbs($('fm-crumbs'), state.path, (p) => load(p, 'push'), true, true);
         render();
     }
 
@@ -215,9 +215,12 @@
         meter.firstElementChild.style.width = percent + '%';
     }
 
-    function crumbs(nav, path, go, dropTarget) {
+    // quietAtRoot: the page's own title already says «My files», so at the
+    // top the trail would only repeat it; inside a folder it is the way back.
+    function crumbs(nav, path, go, dropTarget, quietAtRoot) {
         nav.replaceChildren();
         const parts = path ? path.split('/') : [];
+        if (quietAtRoot && !parts.length) return;
         const trail = [['', T.home]];
         parts.forEach((part, i) => trail.push([parts.slice(0, i + 1).join('/'), part]));
         trail.forEach(([target, label], i) => {
