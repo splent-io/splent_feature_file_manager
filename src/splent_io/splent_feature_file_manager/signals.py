@@ -4,7 +4,7 @@
 manager needs their folder. A feature that keeps folders answers with a
 dict:
 
-    {"path": "/almacen/home/ada",   # on the machine filesd runs on
+    {"path": "/warehouse/home/ada",   # on the machine filesd runs on
      "uid": 2001,                   # its owner; None if filesd need not switch
      "quota_gb": 100,               # optional, shown with the space used
      "used_gb": 12.5}               # optional; None when it cannot be said

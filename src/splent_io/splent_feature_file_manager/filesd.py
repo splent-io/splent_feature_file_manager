@@ -23,7 +23,7 @@ owner on disk is someone else.
     PUT  /upload?path=&name=&offset=&last=1&overwrite=1   (the bytes)
 
 Environment: FILE_MANAGER_TOKEN (required), FILE_MANAGER_DIR (default
-/almacen), FILE_MANAGER_MIN_UID (default 2000), FILE_MANAGER_PORT (8070),
+/warehouse), FILE_MANAGER_MIN_UID (default 2000), FILE_MANAGER_PORT (8070),
 FILE_MANAGER_HOST (the address to listen on, default 0.0.0.0),
 FILE_MANAGER_CREATE (create a missing folder; for development).
 
@@ -53,7 +53,7 @@ MAX_JSON = 1024 * 1024
 class Settings:
     def __init__(self, env=os.environ):
         self.token = env.get("FILE_MANAGER_TOKEN", "")
-        self.base = os.path.realpath(env.get("FILE_MANAGER_DIR", "/almacen"))
+        self.base = os.path.realpath(env.get("FILE_MANAGER_DIR", "/warehouse"))
         self.min_uid = int(env.get("FILE_MANAGER_MIN_UID", "2000"))
         self.port = int(env.get("FILE_MANAGER_PORT", "8070"))
         self.host = env.get("FILE_MANAGER_HOST", "0.0.0.0")
